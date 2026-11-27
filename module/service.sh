@@ -1,12 +1,11 @@
 #!/system/bin/sh
-# Disabling -1 screen on Xiaomi Pad
-# Only disables the exact Xiaomi App Vault / minus-screen packages listed below.
-# No system properties, kernel interfaces, CPU/GPU controls, or other package changes.
+# Xiaomi Pad minus-screen service.
 
-MODDIR="${0%/*}"
+MODDIR="\${0%/*}"
 CONFIG_DIR="$MODDIR/config"
 STATE_FILE="$CONFIG_DIR/disabled_by_module.txt"
 LOG_FILE="$CONFIG_DIR/minus_screen.log"
+DEVICE_INFO="$CONFIG_DIR/device-info.prop"
 
 umask 077
 mkdir -p "$CONFIG_DIR" || exit 0
@@ -17,6 +16,14 @@ log() {
     printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S' 2>/dev/null)" "$1" >> "$LOG_FILE"
 }
 
+if [ -r "$DEVICE_INFO" ]; then
+    device_name=$(sed -n 's/^device_name=//p' "$DEVICE_INFO" | head -n 1)
+    device_code=$(sed -n 's/^device_codename=//p' "$DEVICE_INFO" | head -n 1)
+    rom_build=$(sed -n 's/^rom_build=//p' "$DEVICE_INFO" | head -n 1)
+    log "Device: \${device_name:-unknown} (\${device_code:-unknown})"
+    log "Firmware: \${rom_build:-unknown}"
+fi
+
 is_disabled_for_user_0() {
     pm list packages -d --user 0 2>/dev/null | grep -Fqx "package:$1"
 }
@@ -25,7 +32,6 @@ is_installed() {
     pm path "$1" 2>/dev/null | grep -q '^package:'
 }
 
-# Wait for Package Manager; run in late_start service mode, not early boot.
 tries=0
 while [ "$tries" -lt 60 ]; do
     if pm list packages >/dev/null 2>&1; then
@@ -40,7 +46,6 @@ if [ "$tries" -ge 60 ]; then
     exit 0
 fi
 
-# Deliberately narrow allowlist. Do not add unrelated Xiaomi system packages.
 for pkg in \
     com.miui.personalassistant \
     com.mi.globalminusscreen \
@@ -58,8 +63,6 @@ do
     fi
 
     if pm disable-user --user 0 "$pkg" >/dev/null 2>&1; then
-        # Record only packages this module successfully disabled, so uninstall
-        # never enables a package that was already disabled before installation.
         if ! grep -Fqx "$pkg" "$STATE_FILE" 2>/dev/null; then
             printf '%s\n' "$pkg" >> "$STATE_FILE"
         fi
@@ -69,4 +72,5 @@ do
     fi
 done
 
+log 'Service finished.'
 exit 0
