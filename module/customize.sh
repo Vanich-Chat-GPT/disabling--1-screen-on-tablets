@@ -38,7 +38,7 @@ pick_prop() {
     return 0
 }
 
-if [ -z "\${MODPATH:-}" ]; then
+if [ -z "${MODPATH:-}" ]; then
     installer_abort "Не найден путь установки модуля (MODPATH)."
 fi
 
@@ -60,8 +60,8 @@ ANDROID_API=$(pick_prop ro.build.version.sdk)
 SECURITY_PATCH=$(pick_prop ro.build.version.security_patch)
 SOC=$(pick_prop ro.soc.model ro.hardware)
 KERNEL_VERSION=$(uname -r 2>/dev/null)
-KSU_VERSION=\${KSU_VER:-"Не определена"}
-KSU_KERNEL_CODE=\${KSU_KERNEL_VER_CODE:-"?"}
+KSU_VERSION=${KSU_VER:-"Не определена"}
+KSU_KERNEL_CODE=${KSU_KERNEL_VER_CODE:-"?"}
 
 [ -n "$DEVICE_NAME" ] || DEVICE_NAME="Не определено"
 [ -n "$DEVICE_MODEL" ] || DEVICE_MODEL="Не определена"
@@ -112,7 +112,7 @@ if command -v pm >/dev/null 2>&1 && pm list packages >/dev/null 2>&1; then
                 com.miui.minusscreen) label='MIUI Minus Screen' ;;
                 *) label="$package" ;;
             esac
-            FOUND_NAMES="\${FOUND_NAMES}\n  ✓ $label"
+            FOUND_NAMES="${FOUND_NAMES}\n  ✓ $label"
         fi
     done
 fi
