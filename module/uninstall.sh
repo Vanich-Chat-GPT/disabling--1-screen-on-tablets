@@ -1,7 +1,7 @@
 #!/system/bin/sh
 # Restore only packages that this module disabled.
 
-MODDIR="\${0%/*}"
+MODDIR="${0%/*}"
 STATE_FILE="$MODDIR/config/disabled_by_module.txt"
 LOG_FILE="$MODDIR/config/minus_screen.log"
 
