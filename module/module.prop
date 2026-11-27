@@ -1,6 +1,6 @@
 id=disabling_minus_screen_on_tablets
-name=Disabling -1 screen on Xiaomi Pad
-version=1.0.2
-versionCode=10002
+name=Disabling -1 Screen | Xiaomi Pad
+version=1.1.0
+versionCode=10100
 author=Vanich337
-description=Disables only Xiaomi App Vault / minus-screen packages on supported Xiaomi Pad tablets. No kernel or performance tweaks.
+description=Disables Xiaomi App Vault / -1 screen on supported Xiaomi Pad tablets.
