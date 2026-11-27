@@ -33,7 +33,7 @@ cat > "$TEST_DIR/bin/pm" <<'MOCK_PM'
 case "$1" in
     list) printf 'package:com.miui.personalassistant\n' ; exit 0 ;;
     path)
-        [ "\${2:-}" = com.miui.personalassistant ] || exit 1
+        [ "${2:-}" = com.miui.personalassistant ] || exit 1
         printf 'package:/data/app/com.miui.personalassistant/base.apk\n'
         exit 0
         ;;
