@@ -4,10 +4,10 @@
 
 Модуль предназначен для планшетов Xiaomi Pad, REDMI Pad и POCO Pad. Для работы прошивка должна содержать хотя бы один из четырёх поддерживаемых пакетов:
 
-- \`com.miui.personalassistant\`
-- \`com.mi.globalminusscreen\`
-- \`com.mi.android.globalminusscreen\`
-- \`com.miui.minusscreen\`
+- `com.miui.personalassistant`
+- `com.mi.globalminusscreen`
+- `com.mi.android.globalminusscreen`
+- `com.miui.minusscreen`
 
 Регион прошивки и набор предустановленных компонентов могут влиять на результат.
 
@@ -21,7 +21,7 @@
 |---|---|---|
 | REDMI Pad SE 8.7 Wi-Fi (FLARE, 24075RP89G) | Global HyperOS, Android 16; KernelSU / Jailbreak Mode | Ранее сообщалось о работе предыдущей версии; v1.1.0 требует проверки |
 
-Ранее указанный build string: \`OS3.0.303.0.WHXMIXM\`.
+Ранее указанный build string: `OS3.0.303.0.WHXMIXM`.
 
 ## Как добавить точный тест
 
