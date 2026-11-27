@@ -25,7 +25,7 @@ VERSION=$(sed -n 's/^version=//p' "$MODULE_DIR/module.prop" | head -n 1)
 
 chmod 0755 "$MODULE_DIR/customize.sh" "$MODULE_DIR/service.sh" "$MODULE_DIR/uninstall.sh"
 mkdir -p "$DIST_DIR"
-OUTPUT="$DIST_DIR/Disabling_-1_screen_on_Xiaomi_Pad-v\${VERSION}.zip"
+OUTPUT="$DIST_DIR/Disabling_-1_screen_on_Xiaomi_Pad-v${VERSION}.zip"
 rm -f "$OUTPUT"
 
 (
