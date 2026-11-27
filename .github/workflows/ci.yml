@@ -22,10 +22,10 @@ jobs:
           sh -n module/uninstall.sh
           sh -n scripts/build.sh
           sh -n tests/smoke.sh
-          ./tests/smoke.sh
+          sh tests/smoke.sh
 
       - name: Build module ZIP
-        run: ./scripts/build.sh
+        run: sh scripts/build.sh
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
