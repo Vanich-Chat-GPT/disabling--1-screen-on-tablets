@@ -23,10 +23,10 @@
 
 The project targets Xiaomi Pad, REDMI Pad and POCO Pad tablets. The ROM must contain one of these package IDs:
 
-- \`com.miui.personalassistant\`
-- \`com.mi.globalminusscreen\`
-- \`com.mi.android.globalminusscreen\`
-- \`com.miui.minusscreen\`
+- `com.miui.personalassistant`
+- `com.mi.globalminusscreen`
+- `com.mi.android.globalminusscreen`
+- `com.miui.minusscreen`
 
 If none is present, this module cannot change the minus-one screen on that ROM build.
 
@@ -36,7 +36,7 @@ The module disables the matching component through Android Package Manager; it d
 
 ## Device profile
 
-The installer reads the tablet model, codename, manufacturer, HyperOS/MIUI version, full ROM build, Android/API level, security patch, SoC and kernel version. The snapshot is saved to \`config/device-info.prop\`; the boot log is \`config/minus_screen.log\`.
+The installer reads the tablet model, codename, manufacturer, HyperOS/MIUI version, full ROM build, Android/API level, security patch, SoC and kernel version. The snapshot is saved to `config/device-info.prop`; the boot log is `config/minus_screen.log`.
 
 ## Compatibility reports
 
@@ -44,12 +44,12 @@ The maintainer reports that the previous version worked on the Xiaomi-family tab
 
 ## Build
 
-Requirements: POSIX shell and \`zip\`.
+Requirements: POSIX shell and `zip`.
 
-\`\`\`sh
+```sh
 sh scripts/build.sh
 sh tests/smoke.sh
 sh tests/installer_smoke.sh
-\`\`\`
+```
 
-The ZIP is written to \`dist/\`.
+The ZIP is written to `dist/`.
