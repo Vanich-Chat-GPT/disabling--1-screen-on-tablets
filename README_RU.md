@@ -1,83 +1,61 @@
-# Disabling -1 screen on Xiaomi Pad
+<div align="center">
+  <img src="assets/banner.svg" alt="Disabling -1 screen on Xiaomi Pad" width="100%" />
+  <h1>Disabling -1 screen on Xiaomi Pad</h1>
+  <p><strong>Отключение Xiaomi App Vault / экрана −1 на планшетах Xiaomi Pad, REDMI Pad и POCO Pad.</strong></p>
+  <p>
+    <img src="https://img.shields.io/badge/version-1.1.0-6C8CFF?style=for-the-badge" alt="Версия 1.1.0" />
+    <img src="https://img.shields.io/badge/platform-KernelSU-7C5CFC?style=for-the-badge" alt="KernelSU" />
+    <img src="https://img.shields.io/badge/device-Xiaomi_Pad-13A884?style=for-the-badge" alt="Xiaomi Pad" />
+  </p>
+  <p><a href="README.md">English</a> · <a href="docs/COMPATIBILITY.md">Совместимость</a> · <a href="CHANGELOG.md">История изменений</a></p>
+</div>
 
-Небольшой модуль KernelSU с одной задачей: отключить экран −1 на планшетах Xiaomi Pad, REDMI Pad и POCO Pad.
-
-[English](README.md) · [Совместимость](docs/COMPATIBILITY.md) · [История изменений](CHANGELOG.md)
-
-## Что делает модуль
-
-Отключает только пакеты Xiaomi App Vault / экрана −1 из фиксированного списка для пользователя Android 0, если они присутствуют в прошивке. APK не удаляются, системный раздел не изменяется.
-
-### Только эти пакеты
-
-- `com.miui.personalassistant`
-- `com.mi.globalminusscreen`
-- `com.mi.android.globalminusscreen`
-- `com.miui.minusscreen`
-
-Модуль не затрагивает остальные приложения. Он записывает только те пакеты, которые успешно отключил сам, а при удалении модуля включает обратно только эти пакеты. Журнал находится в `config/minus_screen.log` внутри каталога модуля.
-
-## Чего модуль НЕ делает
-
-| Область | Изменения |
-|---|---|
-| Ядро, `sysfs`, `procfs` | **Нет** |
-| CPU / GPU / планировщик | **Нет** |
-| RAM / VM / I/O | **Нет** |
-| Системные свойства (`setprop`) | **Нет** |
-| Лаунчер / SystemUI / анимации | **Нет** |
-| Рекомендации в других приложениях Xiaomi | **Нет** |
-
-Это не системный блокировщик рекламы. Модуль предназначен только для App Vault / экрана −1. Рекомендации в GetApps, Темах, Проводнике и других приложениях он не трогает.
-
-## Совместимость
-
-Проект предназначен для планшетов Xiaomi Pad, REDMI Pad и POCO Pad. Механизм зависит от наличия одного из точных package ID в прошивке планшета. Телефоны не входят в целевую область проекта: на поддерживаемых моделях экран −1 можно отключить через настройки телефона.
-
-По сообщению сопровождающего, предыдущая версия успешно работала на всех планшетах Xiaomi/REDMI/POCO, которые проверяли в магазине техники его друга с Jailbreak Mode (на базе KernelSU). Точный перечень моделей и сборок прошивки не записывался, поэтому это общий отчёт о практической проверке, а не сертификация каждой модели. Подробности — в [матрице совместимости](docs/COMPATIBILITY.md).
-
-## Требования
-
-- Планшет Xiaomi Pad / REDMI Pad / POCO Pad на совместимой ROM, где есть один из пакетов выше.
-- KernelSU, включая среду на базе KernelSU, например Jailbreak Mode.
-- Менеджер KernelSU, поддерживающий установку ZIP-модулей.
+---
 
 ## Установка
 
-1. Открой страницу [Releases](https://github.com/Vanich-Chat-GPT/disabling--1-screen-on-tablets/releases).
-2. Скачай ZIP-релиз.
-3. В KernelSU Manager установи ZIP как модуль.
-4. Перезагрузи планшет и проверь экран −1.
+1. Скачай ZIP из раздела [Releases](https://github.com/Vanich-Chat-GPT/disabling--1-screen-on-tablets/releases).
+2. Открой KernelSU Manager и установи архив как модуль.
+3. Во время установки появится экран с моделью планшета, кодовым именем, прошивкой, Android, чипсетом и версией ядра.
+4. Перезагрузи планшет. После запуска системы модуль проверит поддерживаемые компоненты и отключит найденный экран −1.
 
-Если в прошивке используется другой package ID, этот релиз его не затронет.
+## Совместимые устройства
 
-## Удаление и восстановление
+Проект предназначен для Xiaomi Pad, REDMI Pad и POCO Pad. Результат зависит от того, присутствует ли в прошивке один из поддерживаемых пакетов:
 
-Удаляй модуль через KernelSU Manager. Скрипт `uninstall.sh` включает обратно только пакеты, которые модуль записал в `disabled_by_module.txt`. Пакеты, уже отключённые до установки, не записываются и не включаются автоматически.
+- \`com.miui.personalassistant\`
+- \`com.mi.globalminusscreen\`
+- \`com.mi.android.globalminusscreen\`
+- \`com.miui.minusscreen\`
 
-## Журнал
+Если ни один пакет не найден, модуль не сможет изменить экран −1 на этой сборке ROM.
 
-Путь к журналу и списку пакетов:
+## Установка и восстановление
 
-- `/data/adb/modules/disabling_minus_screen_on_tablets/config/minus_screen.log`
-- `/data/adb/modules/disabling_minus_screen_on_tablets/config/disabled_by_module.txt`
+Модуль отключает найденный компонент через Android Package Manager. APK не удаляется. При удалении модуль включает только те пакеты, которые сам отключил после установки. Состояние и журнал сохраняются в каталоге модуля.
 
-Путь может отличаться, если менеджер использует нестандартный каталог модулей.
+## Профиль устройства
 
-## Сборка из исходников
+Во время установки считываются модель, codename, производитель, версия HyperOS/MIUI, полная сборка ROM, Android/API, security patch, SoC и версия ядра. Снимок сохраняется в \`config/device-info.prop\`, журнал запуска — в \`config/minus_screen.log\`.
 
-Нужны POSIX shell и `zip`:
+Для просмотра журнала:
 
-```sh
-./scripts/build.sh
-./tests/smoke.sh
-```
+\`\`\`sh
+su -c 'cat /data/adb/modules/disabling_minus_screen_on_tablets/config/minus_screen.log'
+\`\`\`
 
-Готовый ZIP появится в `dist/`. Файлы модуля располагаются в корне ZIP-архива — так, как ожидает установщик KernelSU.
+## Совместимость и отчёты
 
-## Важные замечания
+Сопровождающий сообщает, что предыдущая версия работала на планшетах, проверенных в магазине техники. Точный список моделей и сборок не записывался. Поэтому новые модели следует проверять отдельно. Подробности и формат отчёта — в [COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
-- Используется фиксированный список пакетов; скрипт восстановления повторно проверяет допустимые имена.
-- APK не удаляются — используется Android Package Manager.
-- Назначение пакета может отличаться между регионами и версиями ROM. Проверяй журнал после установки.
-- Скрипты v1.0.2 прошли проверку синтаксиса и smoke-тест с имитацией Package Manager, но сборка v1.0.2 требует повторной проверки на конкретной модели планшета и версии прошивки. Не считай непроверенные модели протестированными.
+## Сборка
+
+Требуются POSIX shell и \`zip\`:
+
+\`\`\`sh
+sh scripts/build.sh
+sh tests/smoke.sh
+sh tests/installer_smoke.sh
+\`\`\`
+
+ZIP появится в \`dist/\`.
