@@ -23,10 +23,10 @@
 
 Проект предназначен для Xiaomi Pad, REDMI Pad и POCO Pad. Результат зависит от того, присутствует ли в прошивке один из поддерживаемых пакетов:
 
-- \`com.miui.personalassistant\`
-- \`com.mi.globalminusscreen\`
-- \`com.mi.android.globalminusscreen\`
-- \`com.miui.minusscreen\`
+- `com.miui.personalassistant`
+- `com.mi.globalminusscreen`
+- `com.mi.android.globalminusscreen`
+- `com.miui.minusscreen`
 
 Если ни один пакет не найден, модуль не сможет изменить экран −1 на этой сборке ROM.
 
@@ -36,13 +36,13 @@
 
 ## Профиль устройства
 
-Во время установки считываются модель, codename, производитель, версия HyperOS/MIUI, полная сборка ROM, Android/API, security patch, SoC и версия ядра. Снимок сохраняется в \`config/device-info.prop\`, журнал запуска — в \`config/minus_screen.log\`.
+Во время установки считываются модель, codename, производитель, версия HyperOS/MIUI, полная сборка ROM, Android/API, security patch, SoC и версия ядра. Снимок сохраняется в `config/device-info.prop`, журнал запуска — в `config/minus_screen.log`.
 
 Для просмотра журнала:
 
-\`\`\`sh
+```sh
 su -c 'cat /data/adb/modules/disabling_minus_screen_on_tablets/config/minus_screen.log'
-\`\`\`
+```
 
 ## Совместимость и отчёты
 
@@ -50,12 +50,12 @@ su -c 'cat /data/adb/modules/disabling_minus_screen_on_tablets/config/minus_scre
 
 ## Сборка
 
-Требуются POSIX shell и \`zip\`:
+Требуются POSIX shell и `zip`:
 
-\`\`\`sh
+```sh
 sh scripts/build.sh
 sh tests/smoke.sh
 sh tests/installer_smoke.sh
-\`\`\`
+```
 
-ZIP появится в \`dist/\`.
+ZIP появится в `dist/`.
