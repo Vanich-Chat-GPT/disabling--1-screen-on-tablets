@@ -1,7 +1,7 @@
 #!/system/bin/sh
 # Xiaomi Pad minus-screen service.
 
-MODDIR="\${0%/*}"
+MODDIR="${0%/*}"
 CONFIG_DIR="$MODDIR/config"
 STATE_FILE="$CONFIG_DIR/disabled_by_module.txt"
 LOG_FILE="$CONFIG_DIR/minus_screen.log"
@@ -20,8 +20,8 @@ if [ -r "$DEVICE_INFO" ]; then
     device_name=$(sed -n 's/^device_name=//p' "$DEVICE_INFO" | head -n 1)
     device_code=$(sed -n 's/^device_codename=//p' "$DEVICE_INFO" | head -n 1)
     rom_build=$(sed -n 's/^rom_build=//p' "$DEVICE_INFO" | head -n 1)
-    log "Device: \${device_name:-unknown} (\${device_code:-unknown})"
-    log "Firmware: \${rom_build:-unknown}"
+    log "Device: ${device_name:-unknown} (${device_code:-unknown})"
+    log "Firmware: ${rom_build:-unknown}"
 fi
 
 is_disabled_for_user_0() {
