@@ -1,7 +1,7 @@
 #!/system/bin/sh
-# Re-enable only packages this module itself disabled.
+# Restore only packages that this module disabled.
 
-MODDIR="${0%/*}"
+MODDIR="\${0%/*}"
 STATE_FILE="$MODDIR/config/disabled_by_module.txt"
 LOG_FILE="$MODDIR/config/minus_screen.log"
 
@@ -23,7 +23,6 @@ while IFS= read -r pkg; do
             fi
             ;;
         *)
-            # Ignore unexpected state-file contents; never run arbitrary pm commands.
             log "Ignored unknown package entry: $pkg"
             ;;
     esac
