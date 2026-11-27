@@ -15,11 +15,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate shell scripts
+      - name: Validate and test
         run: |
+          sh -n module/customize.sh
           sh -n module/service.sh
           sh -n module/uninstall.sh
-          sh -n scripts/build.sh
+          sh tests/smoke.sh
+          sh tests/installer_smoke.sh
 
       - name: Build release ZIP
         run: sh scripts/build.sh
