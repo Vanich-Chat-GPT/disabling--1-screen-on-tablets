@@ -22,7 +22,7 @@ jobs:
           sh -n scripts/build.sh
 
       - name: Build release ZIP
-        run: ./scripts/build.sh
+        run: sh scripts/build.sh
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
